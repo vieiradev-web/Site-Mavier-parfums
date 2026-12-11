@@ -85,6 +85,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               Perfumes Árabes
             </button>
             <button
+              onClick={() => handleChooseCategory('Brand Collection')}
+              className="hover:text-[#d4af37] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Brand Collection
+            </button>
+            <button
               onClick={onScrollToAbout}
               className="hover:text-[#d4af37] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >

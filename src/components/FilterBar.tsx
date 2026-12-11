@@ -152,7 +152,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
       {/* Brand Tabs */}
       <div className="space-y-2">
         <span className="text-xs uppercase tracking-wider text-[#a1a1aa] font-medium block">
-          Marca Árabe:
+          Marca:
         </span>
         <div className="flex flex-wrap items-center gap-2">
           {BRANDS.map((brand) => {
