@@ -46,6 +46,7 @@ Sensação: fresca, aromática e marcante. Ideal para o dia a dia, o trabalho e 
     brand: 'Lattafa',
     gender: 'Feminino',
     price: 297.00,
+    soldOut: true,
     volume: '100 ml',
     concentration: 'Eau de Parfum',
     olfactoryFamily: 'Floral Quente Frutado',
@@ -184,6 +185,7 @@ Produzido nos Emirados Árabes Unidos, este perfume também se destaca por ser l
     brand: 'Lattafa',
     gender: 'Feminino',
     price: 257.90,
+    soldOut: true,
     volume: '100 ml',
     concentration: 'Eau de Parfum',
     olfactoryFamily: 'Floral Frutado Tropical & Cremoso',
@@ -367,6 +369,7 @@ Fresco na entrada, quente na permanência. Um dos perfumes mais fáceis de se ap
     brand: 'Maison Alhambra',
     gender: 'Unissex',
     price: 237.90,
+    soldOut: true,
     volume: '100 ml',
     concentration: 'Eau de Parfum',
     olfactoryFamily: 'Doce Especiado & Âmbar Precioso',
@@ -765,7 +768,7 @@ Conheça na sua pele toda a riqueza oriental do açafrão, pimenta rosa, incenso
 // Os preços originais acima nunca são alterados: com a chave desligada o
 // catálogo volta sozinho aos preços normais.
 // =====================================================================
-export const BLACK_FRIDAY_ATIVA = true;
+export const BLACK_FRIDAY_ATIVA = false;
 
 // Preço promocional de cada produto (valor de tabela, antes dos 5% de desconto no Pix).
 const PRECOS_BLACK_FRIDAY: Record<string, number> = {
