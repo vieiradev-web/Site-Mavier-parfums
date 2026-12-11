@@ -158,8 +158,12 @@ export default function App() {
       if (filters.category !== 'Todos') {
         if (filters.category === 'Decants (5ml)') {
           if (!product.isDecant) return false;
-        } else if (filters.category === 'Frascos Originais (100ml)' || filters.category === 'Perfume Árabe') {
-          if (product.isDecant) return false;
+        } else if (filters.category === 'Frascos Originais (100ml)') {
+          if (product.isDecant || product.volume === '25 ml') return false;
+        } else if (filters.category === 'Perfume Árabe') {
+          if (product.isDecant || product.category !== 'Perfume Árabe') return false;
+        } else if (filters.category === 'Brand Collection') {
+          if (product.category !== 'Brand Collection') return false;
         } else if (['Masculino', 'Feminino', 'Unissex'].includes(filters.category)) {
           if (product.gender !== filters.category) return false;
         }
