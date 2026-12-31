@@ -121,7 +121,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               <div className="flex items-center justify-between gap-1">
                 <span className="text-[11px] font-semibold text-[#d4af37] flex items-center gap-1.5 uppercase tracking-wider">
                   <Sparkles className="w-3 h-3 text-[#d4af37]" />
-                  Decant 5ml
+                  {product.isDecant ? 'Decant 5ml' : product.volume}
                 </span>
                 <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#d4af37]/15 border border-[#d4af37]/30 text-[#f7e2a9]">
                   Sob Consulta
@@ -129,15 +129,21 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               </div>
               <div className="flex items-baseline justify-between gap-2">
                 <span className="text-xl font-bold font-mono text-[#f7e2a9] tabular-nums leading-none">
-                  Preço a Definir
+                  Preço sob consulta
                 </span>
-                <span className="text-xs text-[#71717a] font-mono">
-                  R$ --,--
-                </span>
+                {product.isDecant && (
+                  <span className="text-xs text-[#71717a] font-mono">R$ --,--</span>
+                )}
               </div>
               <div className="flex items-center justify-between text-[11px] text-[#71717a] pt-0.5">
-                <span>Fração 100% original</span>
-                <span className="text-[#a1a1aa]">Spray dourado</span>
+                {product.isDecant ? (
+                  <>
+                    <span>Fração 100% original</span>
+                    <span className="text-[#a1a1aa]">Spray dourado</span>
+                  </>
+                ) : (
+                  <span>Consulte o valor pelo WhatsApp</span>
+                )}
               </div>
             </div>
           </div>

@@ -104,7 +104,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#d4af37]/15 border border-[#d4af37]/30 text-xs font-semibold text-[#f7e2a9]">
                   <Sparkles className="w-3.5 h-3.5 text-[#d4af37]" />
-                  Fração Original 5ml
+                  {product.isDecant ? 'Fração Original 5ml' : `Frasco ${product.volume}`}
                 </span>
                 <span className="text-xs font-mono font-medium text-[#a1a1aa]">
                   Valor sob consulta
@@ -114,7 +114,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               <div className="flex items-baseline justify-between gap-4">
                 <div>
                   <span className="text-[11px] text-[#71717a] block uppercase tracking-wider font-medium">
-                    Valor do Decant:
+                    {product.isDecant ? 'Valor do Decant:' : 'Valor do perfume:'}
                   </span>
                   <span className="text-2xl sm:text-3xl font-bold font-mono text-[#f7e2a9]">
                     Preço a Definir
@@ -122,10 +122,10 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 </div>
                 <div className="text-right">
                   <span className="text-xs text-[#a1a1aa] block">
-                    Volume: 5 ml (~75 borrifadas)
+                    {product.isDecant ? `Volume: ${product.volume} (~75 borrifadas)` : `Volume: ${product.volume}`}
                   </span>
                   <span className="text-xs text-[#22c55e] font-medium">
-                    Frasco de vidro c/ spray dourado
+                    {product.isDecant ? 'Frasco de vidro c/ spray dourado' : product.concentration ?? 'Eau de Parfum'}
                   </span>
                 </div>
               </div>
@@ -253,7 +253,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               <div className="space-y-3">
                 <a
                   href={`https://wa.me/${STORE_INFO.whatsappNumber}?text=${encodeURIComponent(
-                    `Olá! Gostaria de consultar o valor e pedir o Decant 5ml de ${product.name}.`
+                    `Olá! Gostaria de consultar o valor e pedir ${product.isDecant ? 'o Decant 5ml de' : 'o perfume'} ${product.name}.`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -263,7 +263,9 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                   <span>Consultar Valor e Pedir no WhatsApp</span>
                 </a>
                 <p className="text-center text-[11px] text-[#a1a1aa]">
-                  Fração original de 5ml em frasco de vidro com spray dourado. Atendimento exclusivo via WhatsApp.
+                  {product.isDecant
+                    ? 'Fração original de 5ml em frasco de vidro com spray dourado. Atendimento exclusivo via WhatsApp.'
+                    : `Volume: ${product.volume}. Atendimento exclusivo via WhatsApp.`}
                 </p>
               </div>
             ) : (
